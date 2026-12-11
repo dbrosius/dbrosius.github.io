@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>KLWX Level II Radar</title>
+    <script type="module" crossorigin src="./assets/index-BYk2PWLl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BrwKoTWW.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="map"></div>
+
+      <header id="topbar" class="panel">
+        <div id="title-block">
+          <h1>KLWX <span>Level II Radar</span></h1>
+          <p id="subtitle">Sterling, VA &middot; loading&hellip;</p>
+        </div>
+        <div id="topbar-actions">
+          <div id="product-toggle" role="group" aria-label="Radar product">
+            <button id="btn-ref" class="toggle active">Reflectivity</button>
+            <button id="btn-vel" class="toggle">Velocity</button>
+          </div>
+          <label class="select-label" for="window-select">Window</label>
+          <select id="window-select" title="Amount of radar history in the animation">
+            <option value="0.5">30 min</option>
+            <option value="1" selected>1 hour</option>
+            <option value="2">2 hours</option>
+            <option value="3">3 hours</option>
+            <option value="4">4 hours</option>
+          </select>
+          <button id="btn-refresh" title="Download the latest scans">&#10227; Refresh</button>
+        </div>
+      </header>
+
+      <div id="legend" class="panel">
+        <div id="legend-title">Reflectivity (dBZ)</div>
+        <div id="legend-bar"></div>
+        <div id="legend-ticks"></div>
+      </div>
+
+      <footer id="controls" class="panel">
+        <button id="btn-play" title="Play / pause"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <input id="scrubber" type="range" min="0" max="0" step="1" value="0" />
+        <label class="select-label" for="speed-select">Speed</label>
+        <select id="speed-select" title="Playback speed in frames per second">
+          <option value="1">1 fps</option>
+          <option value="2">2 fps</option>
+          <option value="4" selected>4 fps</option>
+          <option value="8">8 fps</option>
+          <option value="16">16 fps</option>
+        </select>
+        <div id="time-label">--:--</div>
+      </footer>
+
+      <div id="loading">
+        <div id="loading-box">
+          <div id="spinner"></div>
+          <div id="loading-text">Starting&hellip;</div>
+        </div>
+      </div>
+
+      <div id="attribution">
+        Data: NOAA NEXRAD Level II via Unidata AWS &middot; Map &copy; OpenFreeMap, &copy; OpenStreetMap contributors
+      </div>
+    </div>
+  </body>
+</html>
